@@ -1,5 +1,5 @@
 cask "logitune" do
-  version "3.11.89"
+  version "3.13.138"
   sha256 :no_check
 
   url "https://software.vc.logitech.com/downloads/tune/LogiTuneInstaller.dmg"
