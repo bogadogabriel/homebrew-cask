@@ -9,8 +9,12 @@ cask "logitune" do
 
   livecheck do
     url "https://hub.sync.logitech.com/tunedesktop"
-    regex(%r{href=.*?/tunedesktop/post/tune-(\d+(?:\.\d+)+)-}i)
-    strategy :page_match
+    regex(%r{href=.*?/tunedesktop/post/tune-(\d+)-(\d+)-(\d+)-}i)
+    strategy :page_match do |page|
+      match = page.match(%r{href=.*?/tunedesktop/post/tune-(\d+)-(\d+)-(\d+)-}i)
+      next if match.blank?
+      "#{match[1]}.#{match[2]}.#{match[3]}"
+    end
   end
 
   auto_updates true
