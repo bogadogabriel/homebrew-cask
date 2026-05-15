@@ -9,7 +9,7 @@ cask "logitune" do
 
   livecheck do
     url "https://hub.sync.logitech.com/tunedesktop"
-    regex(/Tune\s+(\d+(?:\.\d+)+)/i)
+    regex(%r{href=.*?/tunedesktop/post/tune-(\d+(?:\.\d+)+)-}i)
     strategy :page_match
   end
 
