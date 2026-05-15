@@ -8,16 +8,9 @@ cask "logitune" do
   homepage "https://www.logitech.com/en-us/video-collaboration/software/logi-tune-software.html"
 
   livecheck do
-    url "https://support.logi.com/api/v2/help_center/en-us/articles.json?label_names=webcontent=productdownload,websoftware=ef17cf4f-8e0b-11e9-9708-775e53090089"
-    regex(/Software[\s-]Version:.*?v?(\d+(?:\.\d+)+)/i)
-    strategy :json do |json, regex|
-      json["articles"]&.map do |item|
-        match = item["body"]&.match(regex)
-        next if match.blank?
-
-        match[1]
-      end
-    end
+    url "https://hub.sync.logitech.com/tunedesktop"
+    regex(/Tune\s+(\d+(?:\.\d+)+)/i)
+    strategy :page_match
   end
 
   auto_updates true
